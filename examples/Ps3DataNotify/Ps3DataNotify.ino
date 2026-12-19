@@ -29,7 +29,10 @@ void setup()
     Ps3.attach(notify);
     Ps3.attachOnConnect(onConnect);
     Ps3.begin("20:00:00:00:20:20");
-    Serial.println("Ready.");
+    while (!(Ps3.isConnected())) {
+        delay(100);
+        Serial.println("Connecting... please ensure the PS3 is powered on and mac address is correct");
+    }
 }
 
 void loop()
